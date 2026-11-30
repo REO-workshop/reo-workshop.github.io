@@ -157,7 +157,7 @@ const acceptedPapers = [
   { num: 1, title: "Subimage Overlap Prediction: Task-Aligned Self-Supervised Pretraining For Semantic Segmentation In Remote Sensing Imagery", authors: "Lakshay Sharma, Alex Marin", id: 157078, highlight: true, paper: "https://openaccess.thecvf.com/content/WACV2026W/CV4EO/html/Sharma_Subimage_Overlap_Prediction_Task-Aligned_Self-Supervised_Pretraining_For_Semantic_Segmentation_In_WACVW_2026_paper.html", file: "1_Subimage-Overlap-Prediction_Sharma", poster: true },
   { num: 7, title: "Above-ground Biomass Estimation with Geospatial Foundation Models", authors: "Ghjulia Sialelli, Linus Scheibenreif, Jan Wegner, Konrad Schindler", id: 157079, file: "7_Aboveground-Biomass-Estimation_Sialelli", poster: true },
   { num: 8, title: "LiS2Forest: a multi-modal and multi-temporal dataset for benchmarking operational forest analysis", authors: "Emilie Vautier, Clement Mallet, Cédric Vega", id: 157080, file: "8_LiS2Forest_Vautier", poster: true },
-  { num: 9, title: "Role of Auxiliary Variables as Inputs or Targets in Spatial Generalization of Satellite Image Time Series Foundation Models", authors: "Sarah Brood, Iris Dumeur, Jérémy Anger, Aurélien de Truchis, Philippe Ciais, Alexandre d'Aspremont", id: 157081 },
+  { num: 9, title: "Role of Auxiliary Variables as Inputs or Targets in Spatial Generalization of Satellite Image Time Series Foundation Models", authors: "Sarah Brood, Iris Dumeur, Jérémy Anger, Aurélien de Truchis, Philippe Ciais, Alexandre d'Aspremont", id: 157081, file: "9_Role-of-Auxiliary_Brood", poster: true, noPaper: true },
   { num: 10, title: "ATLAS: Hyperspectral Image Compression via Adaptive Transfer of Low-rank Abundance Splatting", authors: "Jacob Rempel, Faisal Qureshi", id: 157082, file: "10_ATLAS_Rempel", poster: true },
   { num: 12, title: "The Floor Moves With the Probe: Trivial Baselines for Self-Supervised Learning on Satellite Imagery", authors: "Atharv Sharma", id: 157083, file: "12_The-Floor-Moves_Sharma" },
   { num: 15, title: "Transferability of Geospatial Foundation Model Embeddings for Crop-Type Classification", authors: "Beatriz Peres, Charlotte Pelletier", id: 157084, file: "15_Transferability-of-Geospatial_Peres", poster: true },
@@ -575,7 +575,7 @@ const metadata = {
         <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {acceptedPapers.toSorted((a, b) => Number(!!b.oral) - Number(!!a.oral)).map((p, i) => {
             const neurips = `https://neurips.cc/virtual/2026/${p.id}`;
-            const kinds = p.file ? [p.poster && 'poster', !p.highlight && 'paper'].filter((k): k is string => !!k) : [];
+            const kinds = p.file ? [p.poster && 'poster', !p.highlight && !p.noPaper && 'paper'].filter((k): k is string => !!k) : [];
             // Opens the viewer (md+), see PdfViewer.astro
             const pdfAttrs = (kind: string) => ({
               href: pdfUrl(kind, p.file!), target: '_blank', 'data-pdf': p.file, 'data-kind': kind, 'data-title': p.title,
