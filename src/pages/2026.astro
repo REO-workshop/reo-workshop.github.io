@@ -557,7 +557,7 @@ const metadata = {
   <!-- Accepted Papers -->
   <section id="papers" class="scroll-mt-16 pt-16 md:pt-20 pb-4">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="mb-10 md:mb-12 text-center">
+      <div class="mb-6 text-center">
         <p class="text-base text-secondary dark:text-blue-200 font-semibold tracking-wide uppercase">Program</p>
         <h2 class="text-4xl md:text-5xl font-bold leading-tight tracking-tighter mt-2">Accepted Papers</h2>
         <p class="max-w-3xl mx-auto mt-4 text-xl text-muted">
@@ -567,6 +567,8 @@ const metadata = {
 
       <!-- First 9 shown; the checkbox reveals the rest (CSS only) -->
       <div class="group">
+        <input id="paper-search" type="search" placeholder="Search title, author, or #id" aria-label="Search accepted papers"
+          class="block w-full max-w-md mx-auto mb-6 px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-primary dark:focus:border-blue-300" />
         <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {acceptedPapers.toSorted((a, b) => Number(!!b.oral) - Number(!!a.oral)).map((p, i) => {
             const neurips = `https://neurips.cc/virtual/2026/${p.id}`;
@@ -578,7 +580,7 @@ const metadata = {
               'data-links': JSON.stringify([...(p.paper ? [['Paper', p.paper]] : []), ['NeurIPS', neurips]]),
             });
             return (
-            <li class={i >= 9 ? 'hidden group-has-[:checked]:block' : ''}>
+            <li class={i >= 9 ? 'hidden group-has-[:checked]:block' : ''} data-search={`#${p.num} ${p.title} ${p.authors}`}>
               <!-- Title link is stretched over the card (opens the poster, else the paper, else NeurIPS); chips sit above it -->
               <div class="relative h-full rounded-md bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-blue-300 transition-colors">
                 <div class="flex flex-wrap items-center gap-1 mb-1.5 text-[10px] font-semibold uppercase tracking-wide">
@@ -599,7 +601,7 @@ const metadata = {
             );
           })}
         </ul>
-        <div class="mt-8 flex justify-center">
+        <div id="show-all-wrap" class="mt-8 flex justify-center">
           <input type="checkbox" id="show-all-papers" class="peer sr-only" />
           <label for="show-all-papers" class="btn-primary cursor-pointer peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2">
             <span class="group-has-[:checked]:hidden">Show all {acceptedPapers.length} papers</span>
@@ -614,6 +616,17 @@ const metadata = {
     </div>
 
     <PdfViewer />
+    <!-- Search overrides the 9-card limit: matches shown, rest hidden -->
+    <script>
+      const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+      const input = document.getElementById('paper-search') as HTMLInputElement;
+      const items = [...document.querySelectorAll<HTMLElement>('#papers li[data-search]')].map((li) => [li, norm(li.dataset.search!)] as const);
+      input.addEventListener('input', () => {
+        const terms = norm(input.value).split(/\s+/).filter(Boolean);
+        for (const [li, text] of items) li.style.display = terms.length ? (terms.every((t) => text.includes(t)) ? 'block' : 'none') : '';
+        document.getElementById('show-all-wrap')!.style.display = terms.length ? 'none' : '';
+      });
+    </script>
   </section>
 
   <!-- Sponsors -->
